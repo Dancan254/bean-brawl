@@ -1,0 +1,164 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.springframework.experimental",
+    "module": "spring-compose-html-webmvc",
+    "version": "0.1.0-441fda2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework",
+          "module": "spring-framework-bom",
+          "version": {
+            "requires": "7.1.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.html.eap",
+          "module": "html-core-eap",
+          "version": {
+            "requires": "0.0.2+dev8"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.html",
+          "module": "kotlinx-browser-common-subset",
+          "version": {
+            "requires": "0.0.1+dev2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-compose-html-webmvc-0.1.0-441fda2.jar",
+          "url": "spring-compose-html-webmvc-0.1.0-441fda2.jar",
+          "size": 6089,
+          "sha512": "01db6c56902a40433632fdc5f3d14b014b39b5ce7b26694a61da9e2b08bbbe42e3efc6768ff675a064c937e7b5264f147a8d32c8f55550566ab1a88a8dd796f9",
+          "sha256": "4db2decb77b2f00ded9ebd2bcfbe647049cfbd8d95d6fc8521b68b4385932b8d",
+          "sha1": "79594e00196098b9a385d805fd53487920eff7db",
+          "md5": "113b03d8a53b4fbf95783c612c1aeea8"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework",
+          "module": "spring-framework-bom",
+          "version": {
+            "requires": "7.1.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.html.eap",
+          "module": "html-core-eap",
+          "version": {
+            "requires": "0.0.2+dev8"
+          }
+        },
+        {
+          "group": "org.jetbrains.compose.html",
+          "module": "kotlinx-browser-common-subset",
+          "version": {
+            "requires": "0.0.1+dev2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "spring-compose-html-webmvc-0.1.0-441fda2.jar",
+          "url": "spring-compose-html-webmvc-0.1.0-441fda2.jar",
+          "size": 6089,
+          "sha512": "01db6c56902a40433632fdc5f3d14b014b39b5ce7b26694a61da9e2b08bbbe42e3efc6768ff675a064c937e7b5264f147a8d32c8f55550566ab1a88a8dd796f9",
+          "sha256": "4db2decb77b2f00ded9ebd2bcfbe647049cfbd8d95d6fc8521b68b4385932b8d",
+          "sha1": "79594e00196098b9a385d805fd53487920eff7db",
+          "md5": "113b03d8a53b4fbf95783c612c1aeea8"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "spring-compose-html-webmvc-0.1.0-441fda2-sources.jar",
+          "url": "spring-compose-html-webmvc-0.1.0-441fda2-sources.jar",
+          "size": 3482,
+          "sha512": "b13efd13e6612fcffef606a0735e29ffaf7410d3301d047ca327091873075bdd8c00f396af493542da55a6ac77a5a0134ef8325094db1e2d269a3753028cdcb4",
+          "sha256": "80738c19e26d437989593210d7ef34caf5d34ecfa07a7af485dbf107b846d992",
+          "sha1": "4fade2d3ab4c2eb4415a56365f1140d02481c73b",
+          "md5": "0669167ff0d10cfc254d258347392738"
+        }
+      ]
+    }
+  ]
+}

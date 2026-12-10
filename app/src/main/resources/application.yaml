@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: bean-brawl
+  threads:
+    virtual:
+      enabled: true
+  flyway:
+    enabled: true
+  # Unversioned file names, so browsers must revalidate or they keep an old stylesheet after a release
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true
+  docker:
+    compose:
+      file: ../compose.yaml
+      lifecycle-management: start-only
+
+server:
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/wasm
+  # Open SSE streams must not delay shutdown: browsers reconnect on their own
+  shutdown: immediate
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+    logging:
+      export:
+        otlp:
+          endpoint: ${OTEL_EXPORTER_OTLP_LOGS_ENDPOINT:http://localhost:4318/v1/logs}
+
+beanbrawl:
+  max-output-tokens-per-turn: 4000
+  match-token-budget: 100000
+  checkpoint-directory: ${BEANBRAWL_CHECKPOINT_DIR:./data/checkpoints}
+  sandbox:
+    image: beanbrawl-sandbox:1.0.0
+    timeout: 60s
+    cpus: 1
+    memory: 512m
+    # Under the home directory, so Docker Desktop can bind-mount it into the sandbox
+    work-directory: ${BEANBRAWL_SANDBOX_DIR:./data/sandbox}
+  contestants:
+    - id: claude
+      display-name: Claude
+      provider: ANTHROPIC
+      model: claude-sonnet-5-5
+      api-key: ${ANTHROPIC_API_KEY:}
+      input-price-per-million: 3.00
+      output-price-per-million: 15.00
+    - id: kimi
+      display-name: Kimi
+      provider: OPENAI_COMPATIBLE
+      model: ${KIMI_MODEL:kimi-k2.5}
+      base-url: https://api.moonshot.ai/v1
+      api-key: ${MOONSHOT_API_KEY:}
+      input-price-per-million: 0.60
+      output-price-per-million: 2.50
+    - id: deepseek
+      display-name: DeepSeek
+      provider: DEEPSEEK
+      model: ${DEEPSEEK_MODEL:deepseek-chat}
+      base-url: https://api.deepseek.com
+      api-key: ${DEEPSEEK_API_KEY:}
+      input-price-per-million: 0.28
+      output-price-per-million: 0.42
+    - id: groq
+      display-name: ${GROQ_DISPLAY_NAME:GPT-OSS 120B on Groq}
+      provider: OPENAI_COMPATIBLE
+      model: ${GROQ_MODEL:openai/gpt-oss-120b}
+      base-url: https://api.groq.com/openai/v1
+      api-key: ${GROQ_API_KEY:}
+      input-price-per-million: 0.15
+      output-price-per-million: 0.60
