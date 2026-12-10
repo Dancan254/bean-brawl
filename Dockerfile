@@ -1,5 +1,7 @@
 # Build stage: not alpine, because the Kotlin/Wasm build downloads glibc-only Node and Binaryen
 FROM eclipse-temurin:25-jdk AS builder
+# The Node that Kotlin/Wasm downloads needs libatomic, which the JDK image leaves out
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties ./
 COPY gradle gradle
