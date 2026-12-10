@@ -1,0 +1,31 @@
+[versions]
+kotlin = "2.4.21"
+spring-boot = "4.2.0"
+spring-ai = "2.1.0"
+spring-ai-agent = "0.8.0"
+spring-compose-html = "0.1.0-441fda2"
+compose-runtime = "1.12.0"
+compose-html-eap = "0.0.2+dev8"
+kotlinx-browser-common-subset = "0.0.1+dev2"
+kotlinx-serialization = "1.13.0"
+
+[libraries]
+spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-ai-bom = { module = "org.springframework.ai:spring-ai-bom", version.ref = "spring-ai" }
+spring-ai-agent = { module = "org.springframework.experimental.ai:spring-ai-agent", version.ref = "spring-ai-agent" }
+spring-ai-agent-checkpoint = { module = "org.springframework.experimental.ai:spring-ai-agent-checkpoint", version.ref = "spring-ai-agent" }
+spring-ai-agent-test = { module = "org.springframework.experimental.ai:spring-ai-agent-test", version.ref = "spring-ai-agent" }
+spring-compose-html-webmvc = { module = "org.springframework.experimental:spring-compose-html-webmvc", version.ref = "spring-compose-html" }
+kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin" }
+compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "compose-runtime" }
+compose-html-core = { module = "org.jetbrains.compose.html.eap:html-core-eap", version.ref = "compose-html-eap" }
+kotlinx-browser-common-subset = { module = "org.jetbrains.compose.html:kotlinx-browser-common-subset", version.ref = "kotlinx-browser-common-subset" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+compose-html-lowering = { id = "org.jetbrains.compose.html.lowering", version.ref = "compose-html-eap" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }

@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: beanbrawl
+      POSTGRES_USER: beanbrawl
+      POSTGRES_PASSWORD: beanbrawl
+    ports:
+      - "5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U beanbrawl -d beanbrawl"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Not a running service: `docker compose --profile build build sandbox` builds the test sandbox image
+  sandbox:
+    image: beanbrawl-sandbox:1.0.0
+    build: ./sandbox
+    profiles: ["build"]
+    network_mode: none
+
+volumes:
+  postgres-data:
