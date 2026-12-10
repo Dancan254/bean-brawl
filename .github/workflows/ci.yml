@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      # The relay integration tests run model code in the real sandbox image
+      - name: Build sandbox image
+        run: docker build -t beanbrawl-sandbox:1.0.0 sandbox
+      - name: Test
+        run: ./gradlew --no-daemon build
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build app image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          tags: bean-brawl:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
